@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация участника IT-клуба</title>
+</head>
+<body>
+
+<h1>Регистрация участника IT-клуба</h1>
+
+<form action="/result" method="POST">
+
+    <label>Имя пользователя:</label>
+    <input type="text" name="username" required>
+
+    <br><br>
+
+    <label>Возраст:</label>
+    <input type="number" name="age" required>
+
+    <br><br>
+
+    <label>Направление:</label>
+    <select name="direction" required>
+        <option value="Python">Python</option>
+        <option value="Web-разработка">Web-разработка</option>
+        <option value="Тестирование">Тестирование</option>
+    </select>
+
+    <br><br>
+
+    <label>Краткая цель участия:</label>
+    <textarea name="goal" required></textarea>
+
+    <br><br>
+
+    <button type="submit">Отправить заявку</button>
+
+</form>
+
+</body>
+</html>
