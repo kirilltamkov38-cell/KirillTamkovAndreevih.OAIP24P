@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Рекомендация</title>
+</head>
+<body>
+<h1>Все заявки</h1>
+<p>Всего заявок: {{ total }}</p>
+{% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+{% endwith %}
+{% for item in applications %}
+    <hr>
+    <h3>Заявка №{{ item["id"] }} — {{ item["name"] }}</h3>
+    <p>Возраст: {{ item["age"] }}</p>
+    <p>Направление: {{ item["direction"] }}</p>
+    <p>Цель: {{ item["goal"] }}</p>
+<form action="/delete/{{ item['id'] }}" method="POST"
+      onsubmit="return confirm('Удалить эту заявку?');">
+    <button type="submit">Удалить заявку</button>
+</form>
+{% else %}
+    <p>Пока заявок нет.</p>
+{% endfor %}
+<a href="/">Вернуться к форме</a>
+</body>
+</html>
