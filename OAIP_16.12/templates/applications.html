@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все заявки</title>
+</head>
+<body>
+<h1>Все заявки</h1>
+
+<!-- Форма поиска, фильтрации и сортировки -->
+<form action="/applications" method="GET">
+    <label>Имя участника:</label>
+    <input type="text" name="search" value="{{ search }}">
+
+    <label>Направление:</label>
+    <select name="direction">
+        <option value="">Все направления</option>
+        <option value="Python" {% if direction == "Python" %}selected{% endif %}>Python</option>
+        <option value="Web-разработка" {% if direction == "Web-разработка" %}selected{% endif %}>Web-разработка</option>
+        <option value="Тестирование" {% if direction == "Тестирование" %}selected{% endif %}>Тестирование</option>
+    </select>
+
+    <!-- Дополнительное задание: возраст -->
+    <label>Возраст:</label>
+    <select name="age">
+        <option value="">Любой</option>
+        <option value="under18" {% if age_filter == "under18" %}selected{% endif %}>Младше 18 лет</option>
+        <option value="18plus" {% if age_filter == "18plus" %}selected{% endif %}>18 лет и старше</option>
+    </select>
+
+    <!-- Дополнительное задание: сортировка -->
+    <label>Сортировка:</label>
+    <select name="sort">
+        <option value="new" {% if sort == "new" %}selected{% endif %}>Сначала новые</option>
+        <option value="old" {% if sort == "old" %}selected{% endif %}>Сначала старые</option>
+    </select>
+
+    <button type="submit">Найти</button>
+    <!-- Дополнительное задание: кнопка сброса -->
+    <button type="button" onclick="location.href='/applications'">Показать все</button>
+</form>
+
+<hr>
+
+<!-- Дополнительное задание: вывод текущих параметров -->
+{% if search or direction or age_filter %}
+    <p><b>Текущие параметры поиска:</b> Имя: "{{ search }}", Направление: {{ direction or "Любое" }}, Возраст: {{ age_filter or "Любой" }}</p>
+{% endif %}
+
+<p>Найдено заявок: {{ total }}</p>
+
+{% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+{% endwith %}
+
+<!-- Измененный блок вывода (с обработкой пустого результата) -->
+{% if applications %}
+    {% for item in applications %}
+        <hr>
+        <h3>Заявка №{{ item["id"] }} — {{ item["name"] }}</h3>
+        <p>Возраст: {{ item["age"] }}</p>
+        <p>Направление: {{ item["direction"] }}</p>
+        <p>Цель: {{ item["goal"] }}</p>
+        <a href="/edit/{{ item['id'] }}">Редактировать</a>
+
+        <!-- Твоя оригинальная форма удаления с подтверждением -->
+        <form action="/delete/{{ item['id'] }}" method="POST"
+              onsubmit="return confirm('Удалить эту заявку?');" style="display:inline;">
+            <button type="submit">Удалить заявку</button>
+        </form>
+    {% endfor %}
+{% else %}
+    <p>По заданным параметрам заявки не найдены.</p>
+{% endif %}
+
+<br>
+<a href="/">Вернуться к форме</a>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Фильмы</title>
+</head>
+<body>
+
+<h1>Каталог фильмов</h1>
+
+<a href="/favorites">
+    Избранное ({{ favorites_count }})
+</a>
+ |
+<a href="/random">
+    Рекомендация
+</a>
+
+<a href="/applications">Посмотреть все заявки</a>
+
+<hr>
+
+{% for movie in movies %}
+
+    <h2>{{ movie.title }}</h2>
+
+    <p>Год выпуска: {{ movie.year }}</p>
+
+    <p>Жанр: {{ movie.genre }}</p>
+
+    <p>Рейтинг: {{ movie.rating }}</p>
+
+
+    {% if movie.id in favorites %}
+
+    <p style="color: green;">Уже в избранном!</p>
+
+    {% else %}
+
+    <a href="/add/{{ movie.id }}">
+        Добавить в избранное
+    </a>
+
+    {% endif %}
+
+    <hr>
+
+{% endfor %}
+
+<form action="/result" method="POST">
+    <label>Имя:</label>
+    <input type="text" name="username" required>
+
+    {% if error %}
+    <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <label>Возраст:</label>
+    <input type="number" name="age" required>
+
+    <label>Направление:</label>
+    <select name="direction" required>
+        <option value="Python">Python</option>
+        <option value="Web-разработка">Web-разработка</option>
+        <option value="Тестирование">Тестирование</option>
+    </select>
+
+    <label>Цель участия:</label>
+    <textarea name="goal" required></textarea>
+
+    <button type="submit">Отправить заявку</button>
+</form>
+
+</body>
+</html>
